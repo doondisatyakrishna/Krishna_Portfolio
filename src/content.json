@@ -1,0 +1,106 @@
+{
+  "profile": {
+    "name": "thirnati doondi satya krishna",
+    "title": "data analytics",
+    "tagline": "machine learning · backend",
+    "binaryMarquee": "01100100 01101111 01101111 01101110 01100100 01101001",
+    "bio": "i'm an electronics and computer science graduate interested in data analytics, machine learning and AI safety.",
+    "philosophy": "i learn by building projects and testing them with real data.",
+    "education": "B.Tech in Electronics & Computer Science Engineering",
+    "institution": "KL University · Vijayawada",
+    "graduationYear": "2026",
+    "CGPA": "9.09 / 10",
+    "location": "Vijayawada, India",
+    "email": "tdsatyakrishna99@gmail.com",
+    "github": "https://github.com/doondisatyakrishna",
+    "linkedin": "https://www.linkedin.com/in/doondisatyakrishna/",
+    "avatar": "",
+    "resumeUrl": "",
+    "blogHeading": "learning log & research notes",
+    "blogIntro": "notes from my projects and experiments"
+  },
+  "projects": [
+    {
+      "id": "bharat-pulse",
+      "title": "Bharat Pulse",
+      "description": "exploring food prices across Andhra Pradesh and forecasting next-day market prices using historical trends and weather data.",
+      "technologies": [
+        "Python",
+        "Pandas",
+        "scikit-learn",
+        "SQLite"
+      ],
+      "category": "analytics",
+      "github": "",
+      "live": ""
+    },
+    {
+      "id": "job-tracker",
+      "title": "job application tracker",
+      "description": "a backend API for tracking job applications, interviews and offers with separate records for each user.",
+      "technologies": [
+        "FastAPI",
+        "PostgreSQL",
+        "SQLAlchemy"
+      ],
+      "category": "backend",
+      "github": "",
+      "live": ""
+    },
+    {
+      "id": "checkmesh",
+      "title": "CheckMesh",
+      "description": "an attendance system using face recognition, with attendance reports and manual corrections for teachers.",
+      "technologies": [
+        "MediaPipe",
+        "React",
+        "FastAPI"
+      ],
+      "category": "computer vision",
+      "github": "",
+      "live": ""
+    }
+  ],
+  "skills": [
+    {
+      "category": "analytics",
+      "items": [
+        "Python",
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "Seaborn"
+      ]
+    },
+    {
+      "category": "machine learning",
+      "items": [
+        "scikit-learn",
+        "TensorFlow",
+        "OpenCV"
+      ]
+    },
+    {
+      "category": "backend",
+      "items": [
+        "FastAPI",
+        "PostgreSQL",
+        "Docker",
+        "Git"
+      ]
+    }
+  ],
+  "interests": [
+    {
+      "title": "AI safety",
+      "description": "how can we tell when a model is likely to make unreliable predictions?"
+    },
+    {
+      "title": "computer vision",
+      "description": "building systems that work with real-time camera input."
+    }
+  ],
+  "blogs": [],
+  "experience": [],
+  "updates": []
+}

@@ -1,0 +1,331 @@
+@import "tailwindcss";
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-bg-strong: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-shadow:
+    0 8px 32px rgba(24, 39, 30, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  --glass-shadow-hover:
+    0 16px 40px rgba(24, 39, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --ease-glass: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  font-family: "Space Mono", monospace;
+}
+
+::selection {
+  background: #dafbe1;
+  color: #1a7f37;
+}
+
+/* Ambient background drifting color blobs */
+.blob-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(75px);
+  opacity: 0.45;
+  will-change: transform;
+}
+
+.blob-a {
+  width: 32rem;
+  height: 32rem;
+  top: -8rem;
+  left: -6rem;
+  background: radial-gradient(
+    circle at 30% 30%,
+    #bbf7d0,
+    #6ee7b7 60%,
+    transparent 75%
+  );
+  animation: drift-a 26s ease-in-out infinite;
+}
+
+.blob-b {
+  width: 28rem;
+  height: 28rem;
+  top: 10rem;
+  right: -8rem;
+  background: radial-gradient(
+    circle at 60% 40%,
+    #bae6fd,
+    #7dd3fc 55%,
+    transparent 75%
+  );
+  animation: drift-b 32s ease-in-out infinite;
+}
+
+.blob-c {
+  width: 24rem;
+  height: 24rem;
+  bottom: -6rem;
+  left: 20%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    #ddd6fe,
+    #c4b5fd 55%,
+    transparent 75%
+  );
+  animation: drift-c 30s ease-in-out infinite;
+}
+
+@keyframes drift-a {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(4rem, 3rem) scale(1.08);
+  }
+}
+
+@keyframes drift-b {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-3rem, 4rem) scale(1.1);
+  }
+}
+
+@keyframes drift-c {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(2rem, -3rem) scale(1.05);
+  }
+}
+
+/* Glass surfaces */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition:
+    transform 0.45s var(--ease-glass),
+    box-shadow 0.45s var(--ease-glass),
+    border-color 0.45s var(--ease-glass),
+    background 0.45s var(--ease-glass);
+}
+
+.glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--glass-shadow-hover);
+  border-color: rgba(21, 128, 61, 0.35);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 20px rgba(24, 39, 30, 0.04);
+}
+
+/* Link underline glow */
+.link-glow {
+  position: relative;
+  text-decoration: none;
+}
+
+.link-glow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease-glass);
+}
+
+.link-glow:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Avatar ring with conic gradient blur */
+.avatar-ring {
+  position: relative;
+}
+
+.avatar-ring::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  background: conic-gradient(from 180deg, #38bdf8, #6ee7b7, #818cf8, #38bdf8);
+  opacity: 0.35;
+  filter: blur(8px);
+  transition:
+    opacity 0.5s var(--ease-glass),
+    filter 0.5s var(--ease-glass);
+  z-index: -1;
+}
+
+.avatar-ring:hover::before {
+  opacity: 0.9;
+  filter: blur(12px);
+}
+
+/* Tag pill lift */
+.pill-lift {
+  transition:
+    transform 0.3s var(--ease-glass),
+    background 0.3s var(--ease-glass);
+}
+
+.pill-lift:hover {
+  transform: translateY(-1px) scale(1.04);
+}
+
+/* Binary Marquee */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 24s linear infinite;
+}
+
+.mask-gradient {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+/* Markdown typography styles for reading blogs */
+.markdown-body h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: #18181b;
+}
+
+.markdown-body h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  color: #27272a;
+  border-bottom: 1px solid #e4e4e7;
+  padding-bottom: 0.35rem;
+}
+
+.markdown-body h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: #27272a;
+}
+
+.markdown-body p {
+  margin-bottom: 1rem;
+  line-height: 1.75;
+  color: #3f3f46;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+  color: #3f3f46;
+}
+
+.markdown-body ul {
+  list-style-type: disc;
+}
+
+.markdown-body ol {
+  list-style-type: decimal;
+}
+
+.markdown-body li {
+  margin-bottom: 0.35rem;
+}
+
+.markdown-body pre {
+  background: #f4f4f5;
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin-bottom: 1.25rem;
+  font-size: 0.85rem;
+  border: 1px solid #e4e4e7;
+}
+
+.markdown-body code {
+  background: #f4f4f5;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+  color: #15803d;
+}
+
+.markdown-body pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.markdown-body a {
+  color: #15803d;
+  text-decoration: underline;
+}
+
+.markdown-body blockquote {
+  border-left: 3px solid #15803d;
+  padding-left: 1rem;
+  color: #52525b;
+  font-style: italic;
+  margin: 1rem 0;
+}
+#root {
+  overflow-wrap: anywhere;
+}
+.markdown-body pre {
+  overflow: auto;
+}
