@@ -92,6 +92,16 @@
   ],
   "interests": [
     {
+      "id": "d25eb2ed-a8c5-41a8-9506-4e0b23a05864",
+      "title": "data science",
+      "description": "performing data preprocessing, analyzing the data, finding out the corelation between the data, standardizing the data, splitting the data, choosing the model, training the model, tweeking the hyperparmeters, ... oh boy, there is a lot in here"
+    },
+    {
+      "id": "557e533b-8cf5-4bb5-b72e-53783545afbc",
+      "title": "data analytics",
+      "description": "cleaning and analyzing the data, gathering insights from the data, generating visualizations for the share holders, storytelling"
+    },
+    {
       "title": "AI safety",
       "description": "how can we tell when a model is likely to make unreliable predictions?"
     },
